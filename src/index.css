@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --astate: #d31e3a;
+    --astate-bright: #ff4466;
+    --ink: #15161a;
+    --muted: #5c5d66;
+    --hairline: #e5e1d6;
+    --surface: #f8f6f1;
+  }
+
+  html {
+    font-feature-settings: 'ss01', 'ss02', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--surface);
+    color: var(--ink);
+    font-feature-settings: 'ss01', 'cv11', 'tnum';
+    letter-spacing: -0.005em;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-feature-settings: 'dlig', 'liga';
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+    font-feature-settings: 'tnum';
+  }
+
+  .tabular-nums,
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* Ambient atmosphere */
+  .app-bg::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 0% 0%, rgba(211, 30, 58, 0.035), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 100%, rgba(21, 22, 26, 0.04), transparent 55%);
+  }
+
+  /* Monospace editorial kicker */
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .kicker-red {
+    color: var(--astate);
+  }
+
+  .kicker-light {
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  /* Editorial display — Instrument Serif */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    font-feature-settings: 'dlig', 'liga';
+  }
+
+  .display-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* Hero number — sans, tabular, big — loose enough that digits don't touch */
+  .hero-num {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    font-feature-settings: 'tnum', 'lnum', 'ss01';
+    line-height: 0.95;
+  }
+
+  /* Headline sans-bold — crisp on dark */
+  .headline {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 0.96;
+  }
+
+  /* Card system */
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(21, 22, 26, 0.04), 0 2px 8px -1px rgba(21, 22, 26, 0.04);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(21, 22, 26, 0.04), 0 14px 36px -8px rgba(21, 22, 26, 0.12);
+  }
+
+  .card-hero {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 0 rgba(21, 22, 26, 0.04), 0 14px 40px -12px rgba(21, 22, 26, 0.12);
+  }
+
+  /* Accent gradient bar */
+  .accent-bar {
+    display: inline-block;
+    width: 28px;
+    height: 3px;
+    background: linear-gradient(90deg, #d31e3a 0%, #ff4466 100%);
+    border-radius: 2px;
+  }
+
+  .accent-bar-lg {
+    width: 44px;
+    height: 3px;
+  }
+
+  /* Chip pills */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+
+  .chip-red {
+    background: rgba(211, 30, 58, 0.08);
+    color: var(--astate);
+    border: 1px solid rgba(211, 30, 58, 0.22);
+  }
+
+  .chip-emerald {
+    background: rgba(16, 185, 129, 0.08);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 0.22);
+  }
+
+  .chip-amber {
+    background: rgba(217, 119, 6, 0.1);
+    color: #92400e;
+    border: 1px solid rgba(217, 119, 6, 0.22);
+  }
+
+  .chip-slate {
+    background: rgba(92, 93, 102, 0.08);
+    color: #3b3d46;
+    border: 1px solid rgba(92, 93, 102, 0.18);
+  }
+
+  .chip-dark {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(4px);
+  }
+
+  /* Status dot with ping */
+  .status-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    display: inline-block;
+  }
+
+  .status-dot-live {
+    background: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+  }
+
+  .status-dot-live::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.35);
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  @keyframes ping {
+    0% { transform: scale(0.8); opacity: 0.8; }
+    75%, 100% { transform: scale(2.1); opacity: 0; }
+  }
+
+  /* Nav underline */
+  .nav-underline {
+    position: relative;
+  }
+  .nav-underline[data-active='true']::after {
+    content: '';
+    position: absolute;
+    left: 20px; right: 20px;
+    bottom: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, #d31e3a 0%, #ff4466 100%);
+    border-radius: 2px;
+  }
+
+  /* Progress bars */
+  .bar-track {
+    height: 5px;
+    background: #ebe7dc;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .bar-fill-red { background: linear-gradient(90deg, #d31e3a, #ff4466); }
+  .bar-fill-emerald { background: linear-gradient(90deg, #059669, #34d399); }
+  .bar-fill-amber { background: linear-gradient(90deg, #d97706, #fbbf24); }
+  .bar-fill-ink { background: linear-gradient(90deg, #15161a, #3b3d46); }
+
+  /* Serif headline accent — italic last word with red underline */
+  .headline-accent {
+    position: relative;
+    display: inline-block;
+  }
+  .headline-accent::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0.04em;
+    height: 0.18em;
+    background: linear-gradient(90deg, rgba(211,30,58,0.0), rgba(211,30,58,0.28) 20%, rgba(255,68,102,0.3) 80%, rgba(255,68,102,0.0));
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .anim-rise { animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .d-1 { animation-delay: 0.05s; }
+  .d-2 { animation-delay: 0.12s; }
+  .d-3 { animation-delay: 0.2s; }
+  .d-4 { animation-delay: 0.28s; }
+  .d-5 { animation-delay: 0.36s; }
+}

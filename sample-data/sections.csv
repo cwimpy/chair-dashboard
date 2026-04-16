@@ -1,0 +1,8 @@
+unit_id,term,section_id,course_code,title,instructor,capacity,enrolled
+GLP,S26,POSC-2103-001,POSC 2103,American National Government,Dr. Wimpy,35,33
+GLP,S26,POSC-2103-002,POSC 2103,American National Government,Dr. Brown,35,28
+GLP,S26,POSC-3013-001,POSC 3013,Political Theory,Dr. Adams,30,19
+GLP,S26,POSC-4053-001,POSC 4053,Public Policy,Dr. Wimpy,25,24
+GLP,S26,CRIM-2003-001,CRIM 2003,Intro to Criminology,Dr. Davis,40,38
+GLP,S26,CRIM-3013-001,CRIM 3013,Criminal Procedure,Dr. Davis,30,22
+GLP,S26,LEGL-3003-001,LEGL 3003,Constitutional Law,Dr. Adams,30,27
